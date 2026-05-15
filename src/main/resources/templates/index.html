@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ví Tiền</title>
+</head>
+<body>
+    <h1>Danh Sách Ví Tiền</h1>
+
+    <table border="1" cellpadding="10">
+        <thead>
+            <tr>
+                <th>ID Ví</th>
+                <th>Số Dư</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="wallet : ${wallets}">
+                <td th:text="${wallet.walletId}"></td>
+                <td th:text="${wallet.balance}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/transfer">Chuyển Tiền</a>
+</body>
+</html>
